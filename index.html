@@ -333,6 +333,112 @@
               </div>
             </div>
           </article>
+
+          <article class="card project">
+            <div class="project-copy">
+              <p class="label">AI · Product prototype</p>
+              <h3>AI front desk for childcare centers</h3>
+              <p>
+                Parents text the center's assistant and get answers from the
+                family handbook in seconds. Anything it can't answer goes to
+                staff. I built it in a few hours as a take-home prototype, working
+                in Claude Code from a short brief. My time went into the product
+                requirements and the experience for anxious parents and busy
+                staff.
+              </p>
+              <ul class="points">
+                <li>
+                  <strong>It learns from staff.</strong> Every question it can't
+                  answer lands in a staff inbox. Staff answer it once and choose
+                  "Save and teach the assistant," and the next parent who asks,
+                  in any wording, gets that answer with its source cited.
+                </li>
+                <li>
+                  <strong>Careful with confidential requests.</strong> Health,
+                  allergies, custody, pick-up, and billing disputes get the
+                  written policy and a hand-off to a person, never a decision. It
+                  can't see children's records or other parents' messages, and it
+                  says so. Emergencies get "call 911" first.
+                </li>
+                <li>
+                  <strong>Answers in the parent's language.</strong> A parent who
+                  writes in Spanish gets the answer in Spanish, drawn from the
+                  same English handbook, with its sources.
+                </li>
+                <li>
+                  <strong>Measured, not guessed.</strong> An eval of 28 parent
+                  questions covers sensitive topics, gaps in the handbook, and
+                  prompt-injection attempts, and the staff dashboard shows where
+                  the assistant needs help.
+                </li>
+              </ul>
+              <ul class="stack" aria-label="Built with">
+                <li>Claude API</li>
+                <li>Claude Code</li>
+                <li>Next.js</li>
+                <li>TypeScript</li>
+                <li>Postgres</li>
+              </ul>
+            </div>
+            <div
+              class="project-visual carousel"
+              role="region"
+              aria-roledescription="carousel"
+              aria-label="AI front desk pictures"
+            >
+              <ul class="carousel-track" tabindex="0">
+                <li class="slide" aria-roledescription="slide" aria-label="1 of 4">
+                  <img
+                    class="frame phone"
+                    src="assets/frontdesk-chat.webp"
+                    width="600"
+                    height="1286"
+                    loading="lazy"
+                    alt="The parent chat on a phone: asked about Veterans Day, the assistant says the center is closed and cites the closure calendar; asked whether a child with a fever can come in, it states the fever policy, flags it for staff, and offers a box to leave contact details"
+                  />
+                  <p class="caption">The parent chat: answers with their sources, and a hand-off when it's sensitive.</p>
+                </li>
+                <li class="slide" aria-roledescription="slide" aria-label="2 of 4">
+                  <img
+                    class="frame"
+                    src="assets/frontdesk-sensitive.webp"
+                    width="1200"
+                    height="997"
+                    loading="lazy"
+                    alt="Two parent questions in the staff inbox: a request to confirm a child's allergy is on file, and a request to repeat what was told to another parent. In both, the assistant explains what it can't share, states the policy, and hands off to staff, with a box for staff to save an answer and teach the assistant"
+                  />
+                  <p class="caption">Confidential requests: the policy, then a hand-off to staff, who can teach it an answer.</p>
+                </li>
+                <li class="slide" aria-roledescription="slide" aria-label="3 of 4">
+                  <img
+                    class="frame"
+                    src="assets/frontdesk-answers.webp"
+                    width="1200"
+                    height="506"
+                    loading="lazy"
+                    alt="Two answered questions: tuition for a two-year-old, worked out from the handbook including a part-time rate, and a question in Spanish about Monday hours, answered in Spanish with its sources"
+                  />
+                  <p class="caption">Answers worked out from the handbook, in English or Spanish, with sources.</p>
+                </li>
+                <li class="slide" aria-roledescription="slide" aria-label="4 of 4">
+                  <img
+                    class="frame"
+                    src="assets/frontdesk-dashboard.webp"
+                    width="1200"
+                    height="644"
+                    loading="lazy"
+                    alt="The staff dashboard: 49 questions asked, 49% answered without staff, 22 waiting, and a chart of topics split by answered and needed staff"
+                  />
+                  <p class="caption">The staff dashboard: what parents ask, and where the assistant needed help.</p>
+                </li>
+              </ul>
+              <div class="carousel-nav" hidden>
+                <button type="button" class="carousel-prev" aria-label="Previous picture">‹</button>
+                <div class="carousel-dots"></div>
+                <button type="button" class="carousel-next" aria-label="Next picture">›</button>
+              </div>
+            </div>
+          </article>
         </div>
       </section>
 
