@@ -6,7 +6,7 @@
     <title>Ross Kahn</title>
     <meta
       name="description"
-      content="Ross Kahn, full-stack software engineer in Madison, WI. 12+ years building production software in healthcare and education."
+      content="Ross Kahn, full-stack software engineer in Madison, WI. 12+ years building production software in healthcare, education, and cybersecurity."
     />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -26,10 +26,11 @@
           <img src="assets/ross1.jpg" alt="Ross Kahn" />
         </div>
         <div class="intro">
-          <p class="label">Madison, WI · Open to remote (USA)</p>
+          <p class="label">Madison, WI · Staff Software Engineer at Huntress</p>
           <h1>Ross Kahn</h1>
           <p class="role">
-            Full-stack software engineer, 12+ years in healthcare and education
+            Full-stack software engineer, 12+ years in healthcare, education, and
+            cybersecurity
           </p>
           <p class="lede">
             I build production software people depend on, from patient-safety
@@ -81,7 +82,7 @@
               national benchmarks and past results, and links each one back to
               its source data. Prompt quality was the big unknown, so I got a
               working version into staging early and reviewed output with
-              Product, Data Science and Design for accuracy and neutral tone
+              Product, Data Science, and Design for accuracy and neutral tone
               while the rest was built.
             </p>
             <p class="out">
@@ -139,12 +140,221 @@
         </div>
       </section>
 
+      <section id="side-projects" aria-labelledby="side-h">
+        <div class="head">
+          <p class="label">Built on my own</p>
+          <h2 id="side-h">Side projects</h2>
+        </div>
+        <div class="projects">
+          <article class="card project">
+            <div class="project-copy">
+              <p class="label">E-commerce · Integrations</p>
+              <h3>
+                <a href="https://golemcraftworks.com" target="_blank" rel="noopener"
+                  >golemcraftworks.com ↗</a
+                >
+              </h3>
+              <p>
+                The storefront for my dice and woodworking shop. I sell in three
+                places at once: market booths, Etsy, and this site. So I built it
+                to keep one inventory, with Square as the single source of truth.
+              </p>
+              <ul class="points">
+                <li>
+                  <strong>Two-way inventory sync.</strong> Square and Etsy
+                  webhooks keep stock matched by SKU, usually within a minute, and an
+                  hourly check catches any missed notification. A sale at a
+                  market booth takes the piece off Etsy and the site on its own.
+                </li>
+                <li>
+                  <strong>Photo sync.</strong> I update photos in Square once.
+                  Etsy listings pick them up, in order, within a minute, and new
+                  dice sets arrive on Etsy as ready-to-review drafts.
+                </li>
+                <li>
+                  <strong>Tested end to end.</strong> The whole sync runs against
+                  fake Square and Etsy APIs, and a headless-browser suite clicks
+                  through browsing, the cart, and checkout.
+                </li>
+              </ul>
+              <ul class="stack" aria-label="Built with">
+                <li>TypeScript</li>
+                <li>Cloudflare Workers</li>
+                <li>Square API</li>
+                <li>Etsy API</li>
+                <li>Valibot</li>
+              </ul>
+            </div>
+            <div
+              class="project-visual carousel"
+              role="region"
+              aria-roledescription="carousel"
+              aria-label="Golem Craftworks pictures"
+            >
+              <ul class="carousel-track" tabindex="0">
+                <li class="slide" aria-roledescription="slide" aria-label="1 of 3">
+                  <img
+                    class="frame"
+                    src="assets/golem-shop.webp"
+                    width="1200"
+                    height="771"
+                    loading="lazy"
+                    alt="The Golem Craftworks shop page: a grid of handmade resin dice sets with names and prices"
+                  />
+                  <p class="caption">The shop, listing what's in stock in Square.</p>
+                </li>
+                <li class="slide" aria-roledescription="slide" aria-label="2 of 3">
+                  <div class="sync" role="img" aria-label="How inventory flows: market, website, and Etsy sales all update Square; a Cloudflare Worker matches items by SKU and updates Etsy listings and the website">
+              <div class="sync-sources">
+                <span>Market sale<small>Square POS</small></span>
+                <span>Website sale<small>Square checkout</small></span>
+                <span>Etsy sale<small>webhook</small></span>
+              </div>
+              <div class="sync-arrow" aria-hidden="true">↓</div>
+              <div class="sync-hub">
+                <strong>Square</strong>
+                <small>source of truth for stock &amp; photos</small>
+              </div>
+              <div class="sync-arrow" aria-hidden="true">↓</div>
+              <div class="sync-worker">
+                <strong>Cloudflare Worker</strong>
+                <small>match by SKU · hourly reconcile</small>
+              </div>
+              <div class="sync-arrow" aria-hidden="true">↓</div>
+              <div class="sync-out">
+                <span>Etsy listings<small>stock, photos, drafts</small></span>
+                <span>Website<small>live, no deploy</small></span>
+              </div>
+                  </div>
+                  <p class="caption">How inventory and photos stay in sync.</p>
+                </li>
+                <li class="slide" aria-roledescription="slide" aria-label="3 of 3">
+                  <img
+                    class="frame"
+                    src="assets/golem-commissions.webp"
+                    width="1200"
+                    height="771"
+                    loading="lazy"
+                    alt="The Golem Craftworks commissions page, showing past custom pieces such as a walnut hex dice vault and themed dice sets"
+                  />
+                  <p class="caption">Commissions, with a page for each past piece.</p>
+                </li>
+              </ul>
+              <div class="carousel-nav" hidden>
+                <button type="button" class="carousel-prev" aria-label="Previous picture">‹</button>
+                <div class="carousel-dots"></div>
+                <button type="button" class="carousel-next" aria-label="Next picture">›</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card project">
+            <div class="project-copy">
+              <p class="label">Web app · Collection manager</p>
+              <h3>
+                <a href="https://steepable.app" target="_blank" rel="noopener"
+                  >steepable.app ↗</a
+                >
+              </h3>
+              <p>
+                A home for your tea and coffee collection. Keep each tin's
+                steeping notes, brand, and photos in one library, share tins
+                with friends, and print labels for the tins on your shelf. It
+                works on your phone, and your library follows you from device to
+                device.
+              </p>
+              <ul class="points">
+                <li>
+                  <strong>Your library, everywhere.</strong> Start without an
+                  account and your tins live in the browser. Sign in with Google
+                  and they move into your account, so every device sees the same
+                  library.
+                </li>
+                <li>
+                  <strong>Sharing and photos.</strong> Every tin can have its own
+                  public page, with its notes and photos, to share by link or by
+                  the QR code on its label. Photo uploads are resized, stripped of
+                  metadata, and stored in Cloudflare R2.
+                </li>
+                <li>
+                  <strong>Labels that fit.</strong> A label engine I built on
+                  pdf-lib lays out front and lid labels on standard Avery sheets,
+                  sets text around round lids letter by letter, warns you before
+                  anything would be cut short, and has a test print to line up
+                  your printer.
+                </li>
+              </ul>
+              <p class="out">
+                Next: pairing it with a hand-built tea organizer I'll sell
+                through Golem Craftworks.
+              </p>
+              <ul class="stack" aria-label="Built with">
+                <li>Vue 3</li>
+                <li>TypeScript</li>
+                <li>Hono</li>
+                <li>Cloudflare D1 &amp; R2</li>
+                <li>pdf-lib</li>
+              </ul>
+            </div>
+            <div
+              class="project-visual carousel"
+              role="region"
+              aria-roledescription="carousel"
+              aria-label="Steepable pictures"
+            >
+              <ul class="carousel-track" tabindex="0">
+                <li class="slide" aria-roledescription="slide" aria-label="1 of 2">
+                  <img
+                    class="frame"
+                    src="assets/steepable-library.webp"
+                    width="1200"
+                    height="863"
+                    loading="lazy"
+                    alt="Steepable's tin library: a list of saved teas in a sidebar, and the selected tin's name, brand, type, caffeine, water temperature, steep time, and serving being edited"
+                  />
+                  <p class="caption">The tin library: every tea and coffee, with its steeping notes.</p>
+                </li>
+                <li class="slide" aria-roledescription="slide" aria-label="2 of 2">
+                  <img
+                    class="frame"
+                    src="assets/steepable-labels.webp"
+                    width="864"
+                    height="440"
+                    loading="lazy"
+                    alt="Steepable's print screen: a preview of a sheet of tea tin labels with QR codes, and notes on which labels will use smaller text to fit"
+                  />
+                  <p class="caption">Printing labels: a live sheet preview and fit warnings.</p>
+                </li>
+              </ul>
+              <div class="carousel-nav" hidden>
+                <button type="button" class="carousel-prev" aria-label="Previous picture">‹</button>
+                <div class="carousel-dots"></div>
+                <button type="button" class="carousel-next" aria-label="Next picture">›</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
       <section aria-labelledby="path-h">
         <div class="head">
           <p class="label">Career</p>
           <h2 id="path-h">Where I've worked</h2>
         </div>
         <div class="path">
+          <div class="stop">
+            <p class="when">2026 –</p>
+            <div>
+              <h3>
+                Huntress
+                <span class="title">· Staff Software Engineer</span>
+              </h3>
+              <p>
+                Joining in December 2026. Huntress builds managed cybersecurity
+                for small and mid-sized businesses.
+              </p>
+            </div>
+          </div>
           <div class="stop">
             <p class="when">2022 – 2026</p>
             <div>
@@ -153,7 +363,7 @@
                 <span class="title">· Lead Software Engineer</span>
               </h3>
               <p>
-                K-12 analytics platform. Rails, Vue and TypeScript on the
+                K-12 analytics platform. Rails, Vue, and TypeScript on the
                 flagship survey reporting product, including co-leading Enhanced
                 Survey Reporting, a full rebuild across two teams. Also AI
                 feature work and playbooks used across all of engineering to
@@ -242,9 +452,8 @@
           <div>
             <h3>Work that matters</h3>
             <p>
-              Twelve years in healthcare and education wasn't an accident. I
-              look for teams where the software makes a real difference to
-              someone's day.
+              Healthcare, education, and now cybersecurity: I look for teams
+              where the software makes a real difference to someone's day.
             </p>
           </div>
         </div>
@@ -320,9 +529,19 @@
           <p>
             The shop keeps me close to the software, too: modeling parts,
             writing and tuning G-code, building fixtures, and setting up a
-            webcam feed so I can watch long cuts remotely. Before that, I ran a
-            small sourdough bread business.
+            webcam feed so I can watch long cuts remotely. I also built
+            <a href="#side-projects">the shop's website</a> and its inventory
+            sync. Before that, I ran a small sourdough bread business.
           </p>
+          <div class="shop-links">
+            <a
+              class="btn walnut"
+              href="https://golemcraftworks.com"
+              target="_blank"
+              rel="noopener"
+              >Visit golemcraftworks.com ↗</a
+            >
+          </div>
         </div>
         <div class="ig">
           <div class="ig-head">
@@ -344,7 +563,7 @@
           >
             <strong>See the latest builds on Instagram</strong>
             <span
-              >Dice, vaults, prints and works in progress, newest first.</span
+              >Dice, vaults, prints, and works in progress, newest first.</span
             >
           </a>
         </div>
@@ -372,5 +591,6 @@
     </div>
 
     <script src="js/gallery.js" defer></script>
+    <script src="js/carousel.js" defer></script>
   </body>
 </html>

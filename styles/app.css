@@ -278,6 +278,258 @@ section {
 	font-size: .92rem;
 }
 
+/* Side projects */
+.projects {
+	display: grid;
+	gap: 1.25rem;
+}
+
+.project {
+	grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+	gap: 2rem;
+	padding: 1.75rem;
+	align-items: center;
+}
+
+.project-copy {
+	display: grid;
+	gap: .7rem;
+	align-content: start;
+	min-width: 0;
+}
+
+.project h3 a {
+	color: var(--ink);
+	text-decoration-color: var(--rule);
+}
+
+.project h3 a:hover {
+	color: var(--accent);
+	text-decoration-color: currentColor;
+}
+
+.points {
+	margin: .2rem 0 0;
+	padding: 0;
+	list-style: none;
+	display: grid;
+	gap: .6rem;
+	font-size: .94rem;
+}
+
+.points li {
+	padding-left: 1rem;
+	border-left: 2px solid var(--accent-soft);
+}
+
+.points strong {
+	font-weight: 600;
+}
+
+.stack {
+	list-style: none;
+	margin: .3rem 0 0;
+	padding: 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: .4rem;
+}
+
+.stack li {
+	font-family: var(--mono);
+	font-size: .74rem;
+	padding: .15rem .55rem;
+	border-radius: 999px;
+	background: var(--accent-soft);
+	color: var(--accent);
+}
+
+.project-visual {
+	margin: 0;
+	min-width: 0;
+}
+
+/* Carousel: a scroll-snapping track, with buttons and dots added by js/carousel.js */
+.carousel {
+	display: grid;
+	gap: .6rem;
+}
+
+.carousel-track {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	align-items: flex-start;
+	overflow-x: auto;
+	overflow-y: hidden;
+	scroll-snap-type: x mandatory;
+	transition: height .2s;
+	scrollbar-width: none;
+	overscroll-behavior-x: contain;
+	border-radius: 8px;
+}
+
+.carousel-track::-webkit-scrollbar {
+	display: none;
+}
+
+.carousel-track:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 3px;
+}
+
+.slide {
+	flex: 0 0 100%;
+	min-width: 0;
+	scroll-snap-align: start;
+	display: grid;
+	gap: .5rem;
+	align-content: center;
+}
+
+.frame {
+	width: 100%;
+	height: auto;
+	display: block;
+	border-radius: 8px;
+	border: 1px solid var(--rule);
+}
+
+.caption {
+	font-size: .82rem;
+	color: var(--muted);
+}
+
+.carousel-nav {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: .75rem;
+}
+
+.carousel-prev,
+.carousel-next {
+	width: 2rem;
+	height: 2rem;
+	display: grid;
+	place-items: center;
+	padding: 0;
+	font: inherit;
+	font-size: 1.2rem;
+	line-height: 1;
+	border-radius: 999px;
+	border: 1px solid var(--rule);
+	background: var(--surface);
+	color: var(--ink);
+	cursor: pointer;
+}
+
+.carousel-prev:hover:not(:disabled),
+.carousel-next:hover:not(:disabled) {
+	border-color: var(--accent);
+	color: var(--accent);
+}
+
+.carousel-prev:disabled,
+.carousel-next:disabled {
+	opacity: .35;
+	cursor: default;
+}
+
+.carousel-dots {
+	display: flex;
+	gap: .45rem;
+}
+
+.carousel-dot {
+	width: .55rem;
+	height: .55rem;
+	padding: 0;
+	border-radius: 999px;
+	border: 0;
+	background: var(--rule);
+	cursor: pointer;
+}
+
+.carousel-dot[aria-current="true"] {
+	background: var(--accent);
+}
+
+.carousel button:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 2px;
+}
+
+.sync {
+	display: grid;
+	gap: .35rem;
+	justify-items: stretch;
+	text-align: center;
+	font-size: .86rem;
+	padding: 1.1rem;
+	border-radius: 8px;
+	background: var(--paper);
+	border: 1px solid var(--rule);
+}
+
+.sync small {
+	display: block;
+	font-family: var(--mono);
+	font-size: .68rem;
+	color: var(--muted);
+	letter-spacing: .02em;
+}
+
+.sync-sources,
+.sync-out {
+	display: grid;
+	gap: .4rem;
+}
+
+.sync-sources {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.sync-out {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.sync-sources span,
+.sync-out span {
+	padding: .45rem .35rem;
+	border-radius: 6px;
+	background: var(--surface);
+	border: 1px solid var(--rule);
+	font-weight: 500;
+}
+
+.sync-hub,
+.sync-worker {
+	padding: .55rem .75rem;
+	border-radius: 6px;
+}
+
+.sync-hub {
+	background: var(--accent);
+	color: var(--paper);
+}
+
+.sync-hub small {
+	color: inherit;
+	opacity: .85;
+}
+
+.sync-worker {
+	background: var(--accent-soft);
+	color: var(--accent);
+}
+
+.sync-arrow {
+	color: var(--muted);
+	line-height: 1;
+}
+
 .path {
 	display: grid;
 	gap: 0;
@@ -400,6 +652,10 @@ section {
 .shop p {
 	font-size: 1rem;
 	max-width: 36rem;
+}
+
+.shop p a {
+	color: var(--walnut);
 }
 
 .shop .copy {
@@ -557,7 +813,8 @@ footer {
 		gap: 1.25rem;
 	}
 
-	.shop {
+	.shop,
+	.project {
 		grid-template-columns: minmax(0, 1fr);
 	}
 
